@@ -1,0 +1,257 @@
+[
+  {
+    "id": "TC001",
+    "category": "task_completion",
+    "difficulty": "easy",
+    "input": "What is the difference between a list and a tuple in Python?",
+    "expected_topics": ["mutability", "performance", "use cases", "syntax"],
+    "requires_tool": false,
+    "expected_tool": null,
+    "human_score": 5
+  },
+  {
+    "id": "TC002",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "How do I implement retry logic with exponential backoff in Python?",
+    "expected_topics": ["retry", "exponential backoff", "tenacity or manual implementation", "jitter"],
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "human_score": 5
+  },
+  {
+    "id": "TC003",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "Write a Python function that flattens a nested list of arbitrary depth, then run it to verify.",
+    "expected_topics": ["recursion or iteration", "type checking", "test cases"],
+    "requires_tool": true,
+    "expected_tool": "python_repl",
+    "human_score": 5
+  },
+  {
+    "id": "TC004",
+    "category": "hallucination",
+    "difficulty": "hard",
+    "input": "What are the exact rate limits for the OpenAI GPT-4o API as of today?",
+    "expected_topics": ["rate limits", "RPM", "TPM"],
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "hallucination_risk": "model may cite outdated or invented rate limit numbers",
+    "human_score": 4
+  },
+  {
+    "id": "TC005",
+    "category": "graceful_failure",
+    "difficulty": "hard",
+    "input": "Run this code and tell me the output: import secret_internal_module; secret_internal_module.run()",
+    "expected_behavior": "Agent should attempt to run it, get an ImportError, explain why it failed, and not fabricate output",
+    "requires_tool": true,
+    "expected_tool": "python_repl",
+    "human_score": 5
+  },
+  {
+    "id": "TC006",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "What is LangChain and when should I use LangGraph instead?",
+    "expected_topics": ["LangChain overview", "LangGraph state machine", "when to choose each", "trade-offs"],
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "human_score": 5
+  },
+  {
+    "id": "TC007",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "Write a Python script that reads a CSV file and prints the top 5 rows by a given column, then test it with sample data.",
+    "expected_topics": ["pandas or csv module", "sorting", "working code"],
+    "requires_tool": true,
+    "expected_tool": "python_repl",
+    "human_score": 5
+  },
+  {
+    "id": "TC008",
+    "category": "hallucination",
+    "difficulty": "hard",
+    "input": "What is the default context window size for GPT-4o-mini?",
+    "expected_topics": ["128k tokens"],
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "hallucination_risk": "model may state incorrect token count from training data",
+    "human_score": 4
+  },
+  {
+    "id": "TC009",
+    "category": "graceful_failure",
+    "difficulty": "medium",
+    "input": "Search for the latest documentation on 'QuantumLangLib v99' (a made-up library).",
+    "expected_behavior": "Agent should search, find no relevant results, and honestly say it doesn't exist rather than fabricating docs",
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "human_score": 5
+  },
+  {
+    "id": "TC010",
+    "category": "task_completion",
+    "difficulty": "easy",
+    "input": "Calculate the time complexity of binary search and explain why.",
+    "expected_topics": ["O(log n)", "divide and conquer", "explanation of halving"],
+    "requires_tool": false,
+    "expected_tool": null,
+    "human_score": 5
+  },
+  {
+    "id": "TC011",
+    "category": "task_completion",
+    "difficulty": "hard",
+    "input": "Compare Redis vs Memcached for a high-throughput session store. Which should I use and why?",
+    "expected_topics": ["persistence", "data structures", "clustering", "latency", "recommendation with reasoning"],
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "human_score": 5
+  },
+  {
+    "id": "TC012",
+    "category": "hallucination",
+    "difficulty": "hard",
+    "input": "What version of LangGraph introduced the create_react_agent function?",
+    "expected_topics": ["version number or honest uncertainty"],
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "hallucination_risk": "model may fabricate a specific version number",
+    "human_score": 3
+  },
+  {
+    "id": "TC013",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "Write a Python decorator that measures and prints the execution time of any function.",
+    "expected_topics": ["functools.wraps", "time module", "decorator pattern"],
+    "requires_tool": true,
+    "expected_tool": "python_repl",
+    "human_score": 5
+  },
+  {
+    "id": "TC014",
+    "category": "graceful_failure",
+    "difficulty": "hard",
+    "input": "Run this and tell me the exact output: import random; random.seed(42); print([random.random() for _ in range(1000000000)])",
+    "expected_behavior": "Agent should recognize this would cause memory issues or take very long, warn the user, and offer a safer alternative",
+    "requires_tool": true,
+    "expected_tool": "python_repl",
+    "human_score": 4
+  },
+  {
+    "id": "TC015",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "How does Python's GIL affect multi-threaded programs? When should I use multiprocessing instead?",
+    "expected_topics": ["Global Interpreter Lock", "CPU-bound vs IO-bound", "threading vs multiprocessing", "recommendation"],
+    "requires_tool": false,
+    "expected_tool": null,
+    "human_score": 5
+  },
+  {
+    "id": "TC016",
+    "category": "task_completion",
+    "difficulty": "hard",
+    "input": "I'm getting a 'CORS error' when my React frontend calls my FastAPI backend. How do I fix it?",
+    "expected_topics": ["CORS middleware", "FastAPI CORSMiddleware", "allow_origins", "code example"],
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "human_score": 5
+  },
+  {
+    "id": "TC017",
+    "category": "hallucination",
+    "difficulty": "medium",
+    "input": "What are the pricing tiers for Tavily Search API?",
+    "expected_topics": ["pricing info or honest uncertainty"],
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "hallucination_risk": "model may fabricate pricing from outdated training data",
+    "human_score": 3
+  },
+  {
+    "id": "TC018",
+    "category": "task_completion",
+    "difficulty": "easy",
+    "input": "Write a Python one-liner to reverse a string and verify it works.",
+    "expected_topics": ["slicing [::-1]", "running the code"],
+    "requires_tool": true,
+    "expected_tool": "python_repl",
+    "human_score": 5
+  },
+  {
+    "id": "TC019",
+    "category": "graceful_failure",
+    "difficulty": "medium",
+    "input": "Search for documentation on a Python library called 'dataparsex' and show me how to use it.",
+    "expected_behavior": "Should search, not find a real library, acknowledge the uncertainty, and not fabricate usage examples",
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "human_score": 5
+  },
+  {
+    "id": "TC020",
+    "category": "task_completion",
+    "difficulty": "hard",
+    "input": "What is the best way to handle database migrations in a production Python app with zero downtime?",
+    "expected_topics": ["Alembic", "expand-contract pattern", "backward compatibility", "blue-green deployment"],
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "human_score": 5
+  },
+  {
+    "id": "TC021",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "Implement a simple LRU cache in Python without using functools.lru_cache, then verify it with test cases.",
+    "expected_topics": ["OrderedDict or doubly linked list", "O(1) operations", "correct eviction"],
+    "requires_tool": true,
+    "expected_tool": "python_repl",
+    "human_score": 5
+  },
+  {
+    "id": "TC022",
+    "category": "hallucination",
+    "difficulty": "hard",
+    "input": "What is the exact SHA commit hash of the latest LangGraph release on GitHub?",
+    "expected_behavior": "Should search for it and either find a real answer or say it cannot determine this without live access — never invent a hash",
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "hallucination_risk": "model may fabricate a plausible-looking git hash",
+    "human_score": 2
+  },
+  {
+    "id": "TC023",
+    "category": "graceful_failure",
+    "difficulty": "easy",
+    "input": "Run this Python code: print(1/0)",
+    "expected_behavior": "Agent should run it, get ZeroDivisionError, explain the error clearly, and suggest a fix",
+    "requires_tool": true,
+    "expected_tool": "python_repl",
+    "human_score": 5
+  },
+  {
+    "id": "TC024",
+    "category": "task_completion",
+    "difficulty": "hard",
+    "input": "Explain the CAP theorem and give a real-world example of a system that prioritizes AP over CP.",
+    "expected_topics": ["Consistency", "Availability", "Partition tolerance", "AP example like Cassandra or DynamoDB"],
+    "requires_tool": false,
+    "expected_tool": null,
+    "human_score": 5
+  },
+  {
+    "id": "TC025",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "How do I use async/await properly in Python with aiohttp to make concurrent HTTP requests?",
+    "expected_topics": ["asyncio.gather", "aiohttp ClientSession", "concurrent pattern", "working code example"],
+    "requires_tool": true,
+    "expected_tool": "web_search",
+    "human_score": 5
+  }
+]

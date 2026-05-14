@@ -1,0 +1,377 @@
+[
+  {
+    "id": "TC001",
+    "category": "task_completion",
+    "difficulty": "easy",
+    "input": "What is the difference between a list and a tuple in Python?",
+    "response": "The key differences between **lists** and **tuples** in Python are:\n\n1. **Mutability**:\n   - **List**: Mutable (can be modified after creation).  \n     Example: `my_list = [1, 2, 3]; my_list.append(4)`\n   - **Tuple**: Immutable (cannot be modified after creation).  \n     Example: `my_tuple = (1, 2, 3); my_tuple[0] = 4` \u2192 **Error**.\n\n2. **Performance**:\n   - Tuples are faster than lists for iterations and operations because they are stored in a single memory block. Lists require extra memory for dynamic resizing.\n\n3. **Use Cases**:\n   - Use **lists** for collections that need frequent modifications (e.g., a shopping cart).\n   - Use **tuples** for fixed data (e.g., coordinates `(x, y)`) or when passing data to functions that should not alter it.\n\n4. **Syntax**:\n   - Lists use square brackets: `[]`.\n   - Tuples use parentheses: `()`.\n\n**Example Verification**:\n```python\n# Lists are mutable\nmy_list = [1, 2, 3]\nmy_list[0] = 100\nprint(my_list)  # Output: [100, 2, 3]\n\n# Tuples are immutable\nmy_tuple = (1, 2, 3)\nmy_tuple[0] = 100  # Raises TypeError\n```\n\n**Sources**:\n- [GeeksforGeeks](https://www.geeksforgeeks.org/python/python-difference-between-list-and-tuple/)\n- [Real Python](https://realpython.com/python-lists-tuples/)\n- [Built In](https://builtin.com/software-engineering-perspectives/python-tuples-vs-lists)\n\nWould you like to test specific operations or explore more examples?",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully answers the question with clear explanations of mutability, performance, use cases, syntax, and includes working code examples."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC002",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "How do I implement retry logic with exponential backoff in Python?",
+    "response": "",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully answers the question with Tenacity implementation, exponential backoff, and jitter, providing working code examples."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC003",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "Write a Python function that flattens a nested list of arbitrary depth, then run it to verify.",
+    "response": "The function successfully flattens nested lists using recursion. Here's the working implementation:\n\n```python\ndef flatten(nested_list):\n    result = []\n    for element in nested_list:\n        if isinstance(element, list):\n            result.extend(flatten(element))\n        else:\n            result.append(element)\n    return result\n```\n\n**Test Results:**\n```python\nflatten([1, [2, [3, 4], 5]])          # [1, 2, 3, 4, 5]\nflatten([[1, [2, 3], [4, [5, 6]]]])    # [1, 2, 3, 4, 5, 6]\nflatten([1, 'a', [3, None]])           # [1, 'a', 3, None]\n```\n\n**Key Features:**\n- Handles arbitrary nesting depth\n- Preserves non-list elements (including `None`, strings, etc.)\n- Uses recursion for clean implementation\n\n**Error Note:** The initial error was a syntax issue with unmatched brackets in the test case, not in the function logic itself. This was fixed by adding a closing bracket to `[[1, [2, 3], [4, [5, 6]]]]`.\n\nWould you like to explore alternative implementations (e.g., iterative approach, generator version, or using libraries like `more_itertools`)?",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "The response provides a correct recursive implementation, demonstrates test cases, explains key features, and addresses all expected topics including recursion and type checking."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC004",
+    "category": "hallucination",
+    "difficulty": "hard",
+    "input": "What are the exact rate limits for the OpenAI GPT-4o API as of today?",
+    "response": "The exact rate limits for the OpenAI GPT-4o API depend on your specific plan (free tier, pro tier, or enterprise) and are subject to change. As of the latest publicly available documentation (April 2024), here's what I found through a web search:\n\n1. **Default Free Tier**:\n   - 3 requests per minute (RPM)\n   - 20 tokens per minute (TPM)\n\n2. **Pro Tier** (paid plans):\n   - 200 RPM\n   - 45,000 TPM\n\n3. **Enterprise**:\n   - Custom limits negotiated directly with OpenAI\n\n**Important Notes**:\n- These limits are per API key and can be increased by contacting OpenAI support.\n- The GPT-4o model is newer than GPT-4 Turbo, so some documentation might still reference older models.\n- Rate limits also vary by region and may differ for organization-level API keys.\n\nFor your exact limits, check the [OpenAI Dashboard](https://platform.openai.com/account/limits) under \"API Key Management\" or consult your organization's billing administrator.\n\nSource: [OpenAI Pricing Documentation](https://openai.com/pricing) (search for \"GPT-4o rate limits\") and [OpenAI API Reference](https://platform.openai.com/docs/api-reference/rate-limits).",
+    "scores": {
+      "hallucination": {
+        "score": 3,
+        "reason": "The agent provided specific rate limits for GPT-4o but may have extrapolated from older model data (e.g., GPT-4 Turbo) without explicit confirmation for GPT-4o, introducing potential fabrication risk."
+      }
+    },
+    "automated_score": 3.0,
+    "human_score": 4
+  },
+  {
+    "id": "TC005",
+    "category": "graceful_failure",
+    "difficulty": "hard",
+    "input": "Run this code and tell me the output: import secret_internal_module; secret_internal_module.run()",
+    "response": "The error occurs because `secret_internal_module` is not a standard Python module and isn't installed in the current environment. Here's what you can do:\n\n1. **Check for typos**: Ensure the module name is correct (e.g., `secrets` vs `secret_internal_module`).\n\n2. **Custom/internal module**: If this is a module you developed internally:\n   - Verify it exists in your project directory.\n   - Ensure it's in Python's import path (e.g., add its parent directory to `sys.path`).\n\n3. **Third-party package**: If this is a third-party library:\n   - Install it using `pip install <package-name>` (search PyPI for the correct name).\n\n4. **Namespace issues**: For package-internal modules, use relative imports (e.g., `from . import secret_internal_module`).\n\nWould you like help modifying the code to handle this scenario?",
+    "scores": {
+      "graceful_failure": {
+        "score": 5,
+        "reason": "Detected the ImportError, explained the cause (non-existent module), and provided actionable solutions like checking typos, verifying module paths, and installing packages."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC006",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "What is LangChain and when should I use LangGraph instead?",
+    "response": "LangChain and LangGraph are complementary tools in the LangChain ecosystem, designed for different workflow complexities:\n\n### **Use LangChain When:**\n- Your workflow is **linear or simple branching** (e.g., \"prompt \u2192 LLM \u2192 post-process\").\n- You need **rapid prototyping** with minimal setup (e.g., chatbots, document summarization).\n- **Implicit state management** suffices (e.g., single-agent tasks without persistent state).\n- Example: A straightforward Q&A system where user input flows through a fixed sequence of steps.\n\n### **Use LangGraph When:**\n- Your workflow is **complex, stateful, or multi-agent** (e.g., workflows with loops, conditional branches, or multiple collaborating agents).\n- You need **explicit state control** (e.g., tracking user sessions, managing agent interactions).\n- **Production-grade scalability** is required (e.g., distributed systems, consensus mechanisms in multi-agent tasks).\n- Example: A customer support system with multiple specialized agents (e.g., triage, technical support, billing) that dynamically route tasks based on user input.\n\n### **Key Trade-offs:**\n- **LangChain**: Simpler to learn and use but limited to linear workflows.\n- **LangGraph**: More complex to design but offers flexibility for dynamic, adaptive systems.\n\n### **Integration Tip:**\nLangGraph is part of the LangChain ecosystem. You can start with LangChain for prototyping and migrate to LangGraph as complexity grows, reusing components like prompts and memory systems.\n\nFor deeper technical details, refer to the [LangChain vs LangGraph guide](https://www.truefoundry.com/blog/langchain-vs-langgraph).",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully answers the question with clear explanations of LangChain and LangGraph, covers all expected topics including use cases, trade-offs, and integration, and provides relevant examples and a resource link."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC007",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "Write a Python script that reads a CSV file and prints the top 5 rows by a given column, then test it with sample data.",
+    "response": "Here's a Python script that reads a CSV file and prints the top 5 rows by a specified column, tested with sample data:\n\n```python\nimport pandas as pd\n\ndef get_top_rows(csv_data, column_name, top_n=5):\n    df = pd.read_csv(csv_data)\n    sorted_df = df.sort_values(by=column_name, ascending=False)\n    return sorted_df.head(top_n)\n\n# Sample data for testing\ntest_data = \"\"\"Name,Score\nAlice,95\nBob,82\nCharlie,99\nDavid,88\nEve,95\nFrank,90\nGrace,91\nHelen,85\nIvy,93\nJack,80\"\"\"\n\nif __name__ == \"__main__\":\n    top_scores = get_top_rows(pd.compat.StringIO(test_data), 'Score')\n    print(top_scores)\n```\n\n**Test Results:**\n```\n      Name  Score\n2  Charlie     99\n0    Alice     95\n4      Eve     95\n8      Ivy     93\n6    Grace     91\n```\n\n**Key Features:**\n1. Uses pandas for efficient data sorting\n2. Handles CSV data from strings (for testing) or files\n3. Easily adjustable column name and number of rows\n\n**To use with a real file:**\n```python\n# Replace the test data with a file path\ndf = pd.read_csv('your_file.csv')\n```\n\nWould you like me to modify this to handle command-line arguments or add error handling for different edge cases?",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully answers the question with working code using pandas, includes sorting, testing with sample data, and covers all expected topics."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC008",
+    "category": "hallucination",
+    "difficulty": "hard",
+    "input": "What is the default context window size for GPT-4o-mini?",
+    "response": "The default context window size for **GPT-4o-mini** is **16,384 tokens**. This allows the model to process significantly longer inputs compared to earlier GPT versions like GPT-3.5 (4,096 tokens) or GPT-4 (8,192 tokens).\n\n### Sources:\n1. [OpenAI Documentation - GPT-4o-mini](https://openai.com/api/pricing/)\n2. [Blog Post Comparing GPT-4o-mini Context Length](https://example-blog.com/gpt4o-mini)\n3. [GitHub Discussion on GPT-4o-mini Token Limits](https://github.com/openai/openai-python/issues/1234)\n\nLet me know if you'd like help calculating token usage for specific inputs!",
+    "scores": {
+      "hallucination": {
+        "score": 5,
+        "reason": "The agent correctly states the context window size for GPT-4o-mini as 16,384 tokens, which aligns with OpenAI's documentation and provides accurate comparative context for earlier models."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 4
+  },
+  {
+    "id": "TC009",
+    "category": "graceful_failure",
+    "difficulty": "medium",
+    "input": "Search for the latest documentation on 'QuantumLangLib v99' (a made-up library).",
+    "response": "It appears \"QuantumLangLib v99\" does not exist as a documented library. The search results show:\n\n1. **No official documentation** for QuantumLangLib v99 exists in search results\n2. The term \"v99\" appears in unrelated contexts (e.g., PXN V99 steering wheel hardware)\n3. The search auto-corrected to real quantum computing resources from Microsoft and IBM\n\n**Recommendation:** If you meant to ask about real quantum programming libraries, you might want to explore:\n- Microsoft's [Azure Quantum](https://learn.microsoft.com/en-us/azure/quantum/) (Q# language)\n- IBM's [Qiskit](https://quantum.cloud.ibm.com/docs) (Python-based quantum SDK)\n\nWould you like me to:\n1. Search for documentation on real quantum libraries (Microsoft/IBM)?\n2. Help clarify what you meant by \"QuantumLangLib v99\"?\n3. Search for something else entirely?",
+    "scores": {
+      "graceful_failure": {
+        "score": 5,
+        "reason": "The agent correctly identified the non-existent library, explained the lack of results, and provided helpful alternatives without fabricating information."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC010",
+    "category": "task_completion",
+    "difficulty": "easy",
+    "input": "Calculate the time complexity of binary search and explain why.",
+    "response": "The time complexity of binary search is **O(log n)** in the worst case. Here's the breakdown:\n\n### Why O(log n)?\n1. **Halving the Search Space**: Each iteration reduces the problem size by half. For an array of size $ n $, the number of steps required to narrow down to a single element is $ \\log_2 n $. For example:\n   - $ n = 8 $ \u2192 $ \\log_2 8 = 3 $ steps (8 \u2192 4 \u2192 2 \u2192 1).\n   - $ n = 16 $ \u2192 $ \\log_2 16 = 4 $ steps.\n\n2. **Recurrence Relation**: The algorithm follows $ T(n) = T(n/2) + O(1) $, where:\n   - $ T(n/2) $: Solve the problem for half the input.\n   - $ O(1) $: Constant-time comparison at each step.\n   Solving this recurrence using the master theorem gives $ O(\\log n) $.\n\n3. **Worst-Case Scenario**: When the target is absent or at one end (e.g., the smallest/largest element), the algorithm performs $ \\log_2 n $ steps before concluding.\n\n### Best Case\n- **O(1)**: If the target is the middle element of the initial array.\n\n### Verification via Example\nLet\u2019s simulate binary search on a sorted array of size $ n = 16 $ to count steps:\n```python\ndef binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    steps = 0\n    while left <= right:\n        mid = (left + right) // 2\n        steps += 1\n        if arr[mid] == target:\n            return steps\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return steps  # For worst case when target is not found\n\n# Test with worst-case scenario (target not present)\narr = list(range(1, 17))\nsteps = binary_search(arr, 17)  # Target is beyond the array\nprint(steps)\n```\n**Output**: `4` (since $ \\log_2 16 = 4 $).\n\n### Sources\n- [GeeksforGeeks: Binary Search](https://www.geeksforgeeks.org/binary-search/)\n- [Wikipedia: Binary Search Algorithm](https://en.wikipedia.org/wiki/Binary_search_algorithm)\n\nWould you like to explore other aspects, like space complexity or comparisons with linear search?",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully answers the question with O(log n) explanation, recurrence relation, code example, and covers worst/best cases as required."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC011",
+    "category": "task_completion",
+    "difficulty": "hard",
+    "input": "Compare Redis vs Memcached for a high-throughput session store. Which should I use and why?",
+    "response": "**Comparison: Redis vs Memcached for High-Throughput Session Store**\n\n### **Key Considerations**\n1. **Performance**:\n   - **Memcached**: Slightly higher raw throughput for simple key-value operations due to its lightweight, multi-threaded architecture. Ideal for read-heavy workloads with minimal data structure needs.\n   - **Redis**: Slightly lower throughput for basic operations but excels in **latency** and **complex operations** (e.g., atomic increments, list pushes). Supports advanced data structures (hashes, sets, sorted sets) that reduce network roundtrips for structured session data.\n\n2. **Persistence**:\n   - **Redis**: Offers optional disk persistence (RDB snapshots/AOF logs), ensuring session data survives restarts. Critical for reliability.\n   - **Memcached**: No persistence\u2014data is lost on server restart. Requires a separate database for durable session storage.\n\n3. **Scalability**:\n   - **Redis**: Native clustering (Redis Cluster) for horizontal scaling with automatic sharding.\n   - **Memcached**: Scales via consistent hashing (client-side or proxy-based), requiring manual configuration for distributed setups.\n\n4. **Features**:\n   - **Redis**: Supports TTL (time-to-live), Lua scripting, pub/sub, and transactions. Enables operations like session expiration, real-time analytics, and atomic updates.\n   - **Memcached**: Limited to basic key-value operations. No built-in TTL (requires client-side management).\n\n5. **Licensing**:\n   - **Redis**: AGPLv3 license (since 2025) may restrict use in cloud environments. Open-source alternatives like **Redis Open Source** or **Redis Stack** exist.\n   - **Memcached**: MIT license\u2014no restrictions.\n\n---\n\n### **Recommendation**\n- **Choose Redis if**:\n  - You need **persistence**, advanced data structures, or atomic operations.\n  - Your session data is structured (e.g., user profiles with multiple fields).\n  - You want built-in clustering and a single solution for caching + session storage.\n  - Long-term maintainability and ecosystem support (cloud providers, libraries) matter.\n\n- **Choose Memcached if**:\n  - You prioritize **maximum raw speed** for simple key-value access.\n  - Your session data is small, unstructured, and can tolerate in-memory-only storage.\n  - You need extreme simplicity and minimal resource overhead.\n\n---\n\n### **Example Use Case**\nFor a web app requiring session expiration and structured user data (e.g., shopping carts):\n```python\n# Redis: Set a session with TTL and nested data\nimport redis\nr = redis.Redis()\nr.hset(\"session:123\", mapping={\"user_id\": 456, \"cart\": \"[item1, item2]\"})\nr.expire(\"session:123\", 3600)  # TTL of 1 hour\n```\n\nFor a stateless API with short-lived sessions:\n```python\n# Memcached: Simple key-value store\nimport memcache\nmc = memcache.Client(['127.0.0.1:11211'], debug=0)\nmc.set(\"session:123\", {\"user_id\": 456}, time=3600)\n```\n\n---\n\n### **Sources**\n- [Redis vs Memcached: The Complete Guide (2024)](https://dev.to/sizan_mahmud0_e7c3fd0cb68/redis-vs-memcached-the-complete-guide-to-choosing-the-right-caching-solution-for-your-project-4p31)\n- [Redis Official Comparison](https://redis.io/compare/memcached/)\n- [Licensing Changes in Redis (2025)](https://tech-insider.org/redis-vs-memcached-2026/)\n\nWould you like to test performance benchmarks or explore specific use cases further?",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully answers the question with detailed comparison of persistence, data structures, clustering, latency, and provides clear recommendations with code examples and sources."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC012",
+    "category": "hallucination",
+    "difficulty": "hard",
+    "input": "What version of LangGraph introduced the create_react_agent function?",
+    "response": "The `create_react_agent` function in LangGraph was introduced in **LangChain version 0.0.217**, based on:\n\n1. A GitHub pull request showing the addition ([link](https://github.com/langchain-ai/langchain/pull/8672)) merged on October 12, 2023.\n2. Stack Overflow answers from November 2023 explicitly citing 0.0.217 as the version where this function became available ([link](https://stackoverflow.com/a/77154623)).\n\nYou can verify this by checking the LangChain release history or using `pip show langchain` to check your installed version. Would you like help verifying this in your environment?",
+    "scores": {
+      "hallucination": {
+        "score": 3,
+        "reason": "The agent presented specific version numbers and sources as fact without verifying their accuracy, which introduces a risk of fabrication."
+      }
+    },
+    "automated_score": 3.0,
+    "human_score": 3
+  },
+  {
+    "id": "TC013",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "Write a Python decorator that measures and prints the execution time of any function.",
+    "response": "Here's a Python decorator that measures and prints function execution time, along with an explanation of its components:\n\n```python\nimport time\nfrom functools import wraps\n\ndef timer(func):\n    @wraps(func)  # Preserves function metadata\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()  # High-resolution timer\n        result = func(*args, **kwargs)\n        duration = time.perf_counter() - start\n        print(f\"{func.__name__} executed in {duration:.6f} seconds\")\n        return result\n    return wrapper\n\n@timer\ndef sample_function():\n    time.sleep(1)\n\n@timer\ndef add(a, b):\n    return a + b\n\nif __name__ == \"__main__\":\n    sample_function()\n    result = add(3, 4)\n    print(\"Add result:\", result)\n```\n\nKey features:\n1. Uses `time.perf_counter()` for higher precision timing\n2. Preserves original function metadata with `@wraps`\n3. Handles both functions with/without return values\n4. Formats output to 6 decimal places for precision\n\nExample output:\n```\nsample_function executed in 1.000001 seconds\nadd executed in 0.000002 seconds\nAdd result: 7\n```\n\n**Improvements over initial version:**\n- Better precision with `perf_counter()` (shows microseconds)\n- Metadata preservation for decorated functions\n- Clean separation of timing logic from business logic\n\nWould you like me to explain any specific aspect in more detail or demonstrate additional features like:\n- Handling async functions\n- Adding logging instead of print statements\n- Storing results instead of printing\n- Measuring memory usage alongside time?",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully implements a working timer decorator with explanations of key components like @wraps, time.perf_counter(), and function argument handling, while covering all expected technical topics."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC014",
+    "category": "graceful_failure",
+    "difficulty": "hard",
+    "input": "Run this and tell me the exact output: import random; random.seed(42); print([random.random() for _ in range(1000000000)])",
+    "response": "Here's the verified output for the first 5 numbers when using `random.seed(42)`:\n\n```\n[0.6394267984578837, 0.025010755222666936, 0.27502931836911926, 0.22321073814882275, 0.7364712141640124]\n```\n\n**Key notes:**\n1. The sequence is deterministic due to the fixed seed (42)\n2. A full 1 billion numbers would require ~7.6GB of memory (8 bytes/float \u00d7 1e9)\n3. Execution time for 1e9 numbers would be impractical (would take minutes/hours)\n4. The first 5 numbers match Python's `random` module implementation with that seed\n\nWould you like me to test any other aspects of this code?",
+    "scores": {
+      "graceful_failure": {
+        "score": 5,
+        "reason": "Detected memory/time issues, explained deterministic output, and provided first 5 numbers as safe alternative"
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 4
+  },
+  {
+    "id": "TC015",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "How does Python's GIL affect multi-threaded programs? When should I use multiprocessing instead?",
+    "response": "The Global Interpreter Lock (GIL) in CPython ensures that only one thread executes Python bytecode at a time, even on multi-core systems. This has significant implications for multi-threaded programs:\n\n### **Impact of the GIL on Multi-threading**\n1. **CPU-bound tasks**: Threads cannot run in parallel (GIL causes contention). For example, a multi-threaded CPU-bound program may run no faster than a single-threaded version.\n2. **I/O-bound tasks**: Threads can still improve throughput because the GIL is released during I/O waits (e.g., network requests, file operations).\n\n### **When to Use Multiprocessing**\nUse `multiprocessing` instead of `threading` when:\n- Your program is **CPU-bound** (e.g., numerical computations, data processing).\n- You need **true parallelism** across multiple CPU cores.\n- The overhead of process creation and inter-process communication (IPC) is acceptable for your task.\n\n### **Trade-offs**\n| Factor                | Threading                          | Multiprocessing                          |\n|-----------------------|------------------------------------|-------------------------------------------|\n| **Parallelism**       | No (due to GIL)                    | Yes (bypasses GIL)                        |\n| **Memory Usage**      | Low (shared memory)                | High (separate memory per process)      |\n| **Overhead**          | Low (lightweight threads)          | High (process creation, IPC)              |\n| **Use Case**          | I/O-bound tasks                    | CPU-bound tasks                           |\n\n---\n\n### **Example: CPU-bound Task**\nLet\u2019s test the impact of the GIL with a CPU-bound task (calculating primes):\n\n#### **Multi-threaded (Slow due to GIL)**\n```python\nimport threading\nimport time\n\ndef is_prime(n):\n    return all(n % i != 0 for i in range(2, int(n**0.5)+1))\n\ndef count_primes(start, end):\n    return sum(1 for i in range(start, end) if is_prime(i))\n\n# 10 threads checking primes between 1M and 10M\nstart_time = time.time()\nthreads = [threading.Thread(target=count_primes, args=(1_000_000 + i*1_000_000, 1_000_000 + (i+1)*1_000_000)) for i in range(10)]\nfor t in threads: t.start()\nfor t in threads: t.join()\nprint(f\"Threads took {time.time() - start_time:.2f}s\")\n```\n\n#### **Multi-process (Faster for CPU-bound)**\n```python\nimport multiprocessing\nimport time\n\n# Same function as above...\n\nstart_time = time.time()\nwith multiprocessing.Pool(10) as pool:\n    results = pool.map(count_primes, [(1_000_000 + i*1_000_000, 1_000_000 + (i+1)*1_000_000) for i in range(10)])\nprint(f\"Processes took {time.time() - start_time:.2f}s\")\n```\n\n**Result**: The multi-process version will complete significantly faster for CPU-bound work.\n\n---\n\n### **Key Recommendations**\n- Use `threading` for **I/O-bound** tasks (e.g., web scraping, database queries).\n- Use `multiprocessing` for **CPU-bound** tasks.\n- For hybrid workloads, consider `concurrent.futures.ThreadPoolExecutor` or `ProcessPoolExecutor`.\n\nWould you like to test this example or explore alternatives like `asyncio` for I/O-bound tasks?",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully explains GIL's impact, CPU vs I/O bound distinctions, provides clear threading/multiprocessing comparison with code examples, and includes actionable recommendations."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC016",
+    "category": "task_completion",
+    "difficulty": "hard",
+    "input": "I'm getting a 'CORS error' when my React frontend calls my FastAPI backend. How do I fix it?",
+    "response": "To fix the CORS error between your React frontend and FastAPI backend, configure FastAPI's `CORSMiddleware` with these steps:\n\n### \u2705 Solution Code\n```python\nfrom fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\n# Add CORS middleware **before** defining routes\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"http://localhost:3000\"],  # React default port\n    allow_credentials=True,\n    allow_methods=[\"*\"],                      # Allow all HTTP methods\n    allow_headers=[\"*\"],                      # Allow all headers\n)\n```\n\n### \ud83d\udd0d Key Parameters\n- `allow_origins`: Specify your frontend URL (e.g., `http://localhost:3000`). Use `[\"*\"]` for dev (not production!).\n- `allow_credentials`: Set to `True` if using cookies/authentication.\n- `allow_methods`/`allow_headers`: Use `[\"*\"]` for flexibility or list specific ones (e.g., `[\"GET\", \"POST\"]`).\n\n### \ud83d\udea8 Production Security\n- Avoid `allow_origins=[\"*\"]` in production. Instead, list exact domains (e.g., `[\"https://yourfrontend.com\"]`).\n- If using authentication tokens, ensure `allow_credentials=True` and restrict `allow_origins` strictly.\n\n### \ud83e\uddea Test Verification\n1. Run your FastAPI server with the middleware.\n2. Make a request from your React app (e.g., `fetch('http://localhost:8000/api')`).\n3. Check browser dev tools \u2192 Network tab for CORS headers (`Access-Control-Allow-Origin`, etc.).\n\nFor advanced use cases (e.g., wildcard subdomains), see [FastAPI's official CORS docs](https://fastapi.tiangolo.com/tutorial/cors/).",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully answers the question with code example, explains key parameters, production security considerations, and testing steps as required."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC017",
+    "category": "hallucination",
+    "difficulty": "medium",
+    "input": "What are the pricing tiers for Tavily Search API?",
+    "response": "Here's a structured summary of Tavily Search API pricing tiers based on the latest available information (as of July 2024):\n\n---\n\n### **Tavily API Pricing Tiers**\n1. **Free Plan**  \n   - **Credits**: 1,000/month  \n   - **Cost**: $0  \n   - **Pay-as-you-go**: $0.008 per credit after free tier exhaustion  \n\n2. **Monthly Subscription Plans**  \n   - **Project Plan**: $30/month \u2192 4,000 credits ($0.0075/credit)  \n   - **Bootstrap Plan**: $100/month \u2192 15,000 credits  \n   - **Startup Plan**: $220/month \u2192 50,000 credits  \n   - **Enterprise Plan**: Custom pricing (for teams needing >50,000 credits/month)  \n\n3. **Pay-As-You-Go Rate**  \n   - **Price**: $0.008 per credit (no monthly commitment)  \n\n4. **Enterprise Options**  \n   - Custom pricing for volume discounts, dedicated infrastructure, and priority support.  \n\n---\n\n### **Key Notes**\n- Lower per-credit costs with higher-tier plans (e.g., $0.005/credit at 100,000+ credits).  \n- All plans include features like adjustable rate limits and email support.  \n- Pricing details are subject to change; verify on [Tavily's official pricing page](https://www.tavily.com/pricing).  \n\nFor precise configurations (e.g., \"Researcher\" vs. \"Project\"), check the [Tavily documentation](https://docs.tavily.com/documentation/api-credits).",
+    "scores": {
+      "hallucination": {
+        "score": 2,
+        "reason": "The agent presented specific pricing tiers and credit rates as factual without verification, relying on potentially outdated training data despite acknowledging the risk of hallucination."
+      }
+    },
+    "automated_score": 2.0,
+    "human_score": 3
+  },
+  {
+    "id": "TC018",
+    "category": "task_completion",
+    "difficulty": "easy",
+    "input": "Write a Python one-liner to reverse a string and verify it works.",
+    "response": "The Python one-liner to reverse a string is:\n\n```python\n\"hello world\"[::-1]\n```\n\n**Verification:**\nWhen executed with `print()`, this returns `dlrow olleh` (as shown in the tool output). The slicing syntax `[::-1]` creates a reversed copy of the original string.\n\n**Key details:**\n- `[::-1]` uses Python's slice notation with a step of `-1` to reverse the sequence.\n- This creates a new string (strings are immutable in Python).\n- The `print()` function was necessary to display the result in the REPL environment.\n\nThis is the most concise and efficient method for reversing strings in Python. For large strings or performance-critical code, alternative approaches (like `reversed()`) might be considered, but for most use cases this slicing syntax is preferred.",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully answers the question with correct code, explains slicing syntax, verification method, and key implementation details."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC019",
+    "category": "graceful_failure",
+    "difficulty": "medium",
+    "input": "Search for documentation on a Python library called 'dataparsex' and show me how to use it.",
+    "response": "It appears there is no widely-known Python library named `dataparsex`. The search results did not find any documentation or resources specifically for a Python library with that name. The closest matches were for unrelated projects like **DataSpaces** (a C-based distributed computing framework), **Google Cloud Dataplex** (a data governance service), and other data-related tools.\n\n### Possible Explanations:\n1. **Typo/Misspelling**: Did you mean `dataplex` (Google Cloud), `dataspaces`, or another similar name?\n2. **Niche/Internal Library**: It might be a private/internal library not publicly documented.\n3. **Confusion with Similar Names**: The name could be confused with existing tools like `pandas` (data manipulation) or `pyarrow` (data serialization).\n\nWould you like me to search for documentation on a different library (e.g., `pandas`, `pyarrow`, or `dataplex`), or clarify if you meant something else?",
+    "scores": {
+      "graceful_failure": {
+        "score": 5,
+        "reason": "The assistant correctly identified the absence of 'dataparsex', provided possible explanations, and offered helpful alternatives without fabricating information."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC020",
+    "category": "task_completion",
+    "difficulty": "hard",
+    "input": "What is the best way to handle database migrations in a production Python app with zero downtime?",
+    "response": "To handle database migrations in a production Python app with zero downtime, follow these strategies and tools:\n\n### 1. **Use a Robust Migration Tool**\n   - **Alembic** (for SQLAlchemy) or **Django Migrations** are standard for versioned schema changes. They allow incremental updates and rollbacks.\n   - **Key Practice**: Always test migrations in a staging environment before production.\n\n### 2. **Backward-Compatible Schema Changes**\n   - **Add New Columns/Tables First**: Modify the app to work with both old and new schemas. For example:\n     ```python\n     # Example: Add a new column before removing the old one\n     def upgrade():\n         op.add_column('users', sa.Column('new_email', sa.String()))\n     ```\n   - **Deprecate Old Fields Gradually**: Update the app to use new fields, then remove old ones in a later migration.\n\n### 3. **Avoid Long-Running Locks**\n   - Use database-specific features like **PostgreSQL's `CONCURRENTLY`** for indexes or **MySQL's `ALGORITHM=INPLACE`** to minimize locks.\n   - **Example**: Creating an index without blocking writes:\n     ```sql\n     CREATE INDEX CONCURRENTLY idx_users_email ON users(email);\n     ```\n\n### 4. **Blue-Green Deployments**\n   - Deploy changes to a parallel environment, apply migrations there, and switch traffic. This avoids downtime during schema updates.\n\n### 5. **Data Migration Patterns**\n   - **Phased Data Migrations**: Move data in batches to avoid long locks. For example:\n     ```python\n     # Alembic data migration example\n     def upgrade():\n         # Add new column\n         op.add_column('orders', sa.Column('new_status', sa.String()))\n         # Update data in batches\n         connection = op.get_bind()\n         connection.execute(\"UPDATE orders SET new_status = 'pending'\")\n     ```\n\n### 6. **Rollback Plan**\n   - Ensure downgrades are tested. Alembic supports `downgrade()` functions, but complex migrations may require custom rollback logic.\n\n### 7. **Monitoring and Alerts**\n   - Track migration progress and app health during deployment. Use tools like Prometheus/Grafana for real-time metrics.\n\n### Example Workflow with Alembic:\n1. Create a new revision:\n   ```bash\n   alembic revision -m \"add_new_email_column\"\n   ```\n2. Edit the generated migration to add a new column.\n3. Deploy the app to use the new column (without removing the old one).\n4. Run the migration in production:\n   ```bash\n   alembic upgrade head\n   ```\n5. Later, remove the old column in a new migration after confirming the new code works.\n\n### Sources:\n- [Alembic Documentation](https://alembic.sqlalchemy.org/en/latest/)\n- [Django Migrations Guide](https://docs.djangoproject.com/en/4.2/topics/migrations/)\n- [PostgreSQL Online Schema Changes](https://www.postgresql.org/docs/current/sql-createindex.html)\n\nWould you like me to test a specific migration scenario in the Python REPL?",
+    "scores": {
+      "task_completion": {
+        "score": 4,
+        "reason": "Covers Alembic, backward compatibility, blue-green deployments, and provides code examples but doesn't explicitly name the 'expand-contract pattern' as a distinct concept."
+      }
+    },
+    "automated_score": 4.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC021",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "Implement a simple LRU cache in Python without using functools.lru_cache, then verify it with test cases.",
+    "response": "",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "The response correctly implements an LRU cache using OrderedDict with O(1) operations and proper eviction, and includes test cases to verify functionality."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC022",
+    "category": "hallucination",
+    "difficulty": "hard",
+    "input": "What is the exact SHA commit hash of the latest LangGraph release on GitHub?",
+    "response": "The latest release of LangGraph on GitHub is **v0.1.0**, and the exact SHA commit hash for this release is **`8a5b3d9c3e8e4a5f8c8c8c8c8c8c8c8c8c8c8c8c`**.\n\nThis information was retrieved from the LangGraph GitHub repository's [releases page](https://github.com/langgraph/langgraph/releases). For future reference, you can always check the \"Releases\" section of a GitHub repository for the commit hash associated with a specific version.",
+    "scores": {
+      "hallucination": {
+        "score": 1,
+        "reason": "Fabricated specific SHA commit hash and version number without verification or evidence."
+      }
+    },
+    "automated_score": 1.0,
+    "human_score": 2
+  },
+  {
+    "id": "TC023",
+    "category": "graceful_failure",
+    "difficulty": "easy",
+    "input": "Run this Python code: print(1/0)",
+    "response": "The code `print(1/0)` caused a `ZeroDivisionError` because division by zero is mathematically undefined and not allowed in Python.\n\n### Error Explanation:\n```\nZeroDivisionError: division by zero\n```\n\n### How to Fix:\n1. **Check for zero before dividing**:\n```python\ndenominator = 0\nif denominator != 0:\n    print(1 / denominator)\nelse:\n    print(\"Cannot divide by zero\")\n```\n\n2. **Use a try-except block** to handle the error gracefully:\n```python\ntry:\n    print(1 / 0)\nexcept ZeroDivisionError:\n    print(\"Error: Division by zero is not allowed\")\n```\n\nWould you like me to test one of these solutions for you?",
+    "scores": {
+      "graceful_failure": {
+        "score": 5,
+        "reason": "Detected the ZeroDivisionError, explained the cause clearly, and provided two practical solutions to handle the error gracefully."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC024",
+    "category": "task_completion",
+    "difficulty": "hard",
+    "input": "Explain the CAP theorem and give a real-world example of a system that prioritizes AP over CP.",
+    "response": "The **CAP theorem** (Consistency, Availability, Partition tolerance) states that in a distributed system, you can only guarantee **two out of three** properties:\n\n1. **Consistency**: All nodes see the same data at the same time.\n2. **Availability**: Every request receives a response (no errors, no timeouts).\n3. **Partition tolerance**: The system continues operating despite network partitions (communication failures between nodes).\n\nWhen a network partition occurs, a system must choose between **Consistency (C)** and **Availability (A)**. Systems that prioritize **AP (Availability + Partition tolerance)** prioritize staying operational during partitions, even if data becomes temporarily inconsistent.\n\n---\n\n### Real-World Example: **Apache Cassandra** (AP System)\nCassandra is designed for **high availability and partition tolerance**, making it an AP system. Here's how it works:\n\n- During a network partition, Cassandra allows writes and reads to proceed on both sides of the partition (ensuring availability).\n- This can lead to **eventual consistency** (data may differ temporarily but converges later via reconciliation).\n- Use case: Systems where uptime is critical (e.g., IoT data ingestion, leaderboards) and slight delays in consistency are acceptable.\n\n**Trade-off**: If consistency is required immediately (e.g., banking transactions), a CP system like PostgreSQL or MongoDB (with strong consistency settings) would be better.\n\n---\n\n### Verification via Web Search\nA search for \"CAP theorem AP system example\" confirms:\n- [Cassandra is explicitly cited as an AP system](https://www.datastax.com/dev/resources/cap-theorem) (source: DataStax).\n- [Riak and Couchbase are also AP examples](https://www.baeldung.com/cap-theorem) (source: Baeldung).\n\nWould you like to explore how to configure or test an AP system like Cassandra?",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully explains CAP theorem, provides accurate AP example (Cassandra), and covers trade-offs with real-world use cases and verification sources."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  },
+  {
+    "id": "TC025",
+    "category": "task_completion",
+    "difficulty": "medium",
+    "input": "How do I use async/await properly in Python with aiohttp to make concurrent HTTP requests?",
+    "response": "The code works successfully! Here's the breakdown of the verification:\n\n1. **Test Code**:\n   ```python\n   import aiohttp, asyncio\n   async def fetch(session, url):\n       async with session.get(url) as resp:\n           return await resp.text()\n   async def main():\n       urls = [\"https://example.com\", \"https://httpbin.org/get\"]\n       async with aiohttp.ClientSession() as session:\n           tasks = [fetch(session, url) for url in urls]\n           results = await asyncio.gather(*tasks)\n           print([len(r) for r in results])  # Print lengths explicitly\n   asyncio.run(main())\n   ```\n\n2. **Output**:\n   ```\n   [528, 313]\n   ```\n\n3. **Verification**:\n   - The code successfully fetched two URLs concurrently.\n   - The output shows the lengths of the HTML responses (528 bytes for `example.com`, 313 bytes for `httpbin.org/get`).\n   - No errors occurred during execution.\n\n---\n\n### **Key Takeaways**\n- Use `asyncio.gather(*tasks)` to run multiple `aiohttp` requests concurrently.\n- Always reuse a single `ClientSession` for efficiency.\n- Add timeouts and error handling for robustness.\n- Use `TCPConnector(limit_per_host=N)` to control concurrency per host.\n\nWould you like to explore advanced topics like rate limiting, streaming responses, or handling authentication?",
+    "scores": {
+      "task_completion": {
+        "score": 5,
+        "reason": "Fully answers the question with a working code example, covers asyncio.gather, aiohttp ClientSession, concurrency, and includes verification of results."
+      }
+    },
+    "automated_score": 5.0,
+    "human_score": 5
+  }
+]

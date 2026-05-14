@@ -1,0 +1,21 @@
+# Environment — never commit real keys
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Chainlit internals (auto-generated)
+.chainlit/
+
+# Eval run log (temporary output file)
+eval/eval_log.txt
+
+# OS
+.DS_Store
