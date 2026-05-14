@@ -45,8 +45,8 @@ See [`docs/architecture.md`](docs/architecture.md) for full decision rationale â
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/Rakesh-Nagaraju/meraki-agent
-cd meraki-agent
+git clone https://github.com/Rakesh-Nagaraju/meraki_lab_assesment.git
+cd meraki_lab_assesment
 python3.10 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
